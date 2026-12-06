@@ -2,7 +2,7 @@
 
 I built this lab to practice the full life of a user account in Microsoft Entra ID P2, from day one to offboarding. I did it after passing SC-300.
 
-**Live page:** https://manni-live.github.io/SC300-JML-P2-Project/
+**Live page:** [https://manni-live.github.io/SC300-JML-P2-Project/](https://manni-live.github.io/SC300-Joiner-Mover-Leaver-P2-Project/)
 
 This is my personal lab tenant, not a production environment.
 
