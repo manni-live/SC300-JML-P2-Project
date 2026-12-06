@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Identity Lifecycle Lab: Joiner, Mover, Leaver in Microsoft Entra ID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--surface:#ffffff;--ink:#14213d;--muted:#55627a;--line:#d5dbe6;--join:#0f7b6c;--move:#b86a00;--leave:#a3354a;--code:#eaeef5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--surface:#172036;--ink:#e8edf7;--muted:#9fabc3;--line:#2b3a58;--join:#4fd1bd;--move:#f0a940;--leave:#f07a92;--code:#101a2e}}
+:root[data-theme="dark"]{--bg:#0f1626;--surface:#172036;--ink:#e8edf7;--muted:#9fabc3;--line:#2b3a58;--join:#4fd1bd;--move:#f0a940;--leave:#f07a92;--code:#101a2e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:56px 24px 72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem);font-weight:700;max-width:18ch}
+h2{font-size:1.7rem;margin:64px 0 16px}
+h3{font-size:1.25rem}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:1.15rem;color:var(--muted);margin-top:18px}
+.meta{margin-top:22px;color:var(--muted);font-size:.95rem}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line);background:var(--surface)}
+.stage{padding:22px 22px 24px;border-top:5px solid var(--c)}
+.stage+.stage{border-left:1px solid var(--line)}
+.stage .who{color:var(--c);font-weight:600;font-size:.95rem}
+.stage h3{margin:4px 0 10px}
+.stage ul{margin:0;padding-left:18px;color:var(--muted);font-size:.97rem}
+.stage li{margin-bottom:6px}
+.j{--c:var(--join)}.m{--c:var(--move)}.l{--c:var(--leave)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);padding:20px 22px}
+.box h3{margin-bottom:8px}
+.box p{margin:0;color:var(--muted);font-size:.97rem}
+pre{background:var(--code);border:1px solid var(--line);padding:16px 18px;overflow-x:auto;margin:0 0 14px;font:400 .9rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--code)}
+tr:last-child td{border-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{border:1px solid var(--line);background:var(--surface);padding:4px 12px;font-size:.9rem}
+.note{border-left:4px solid var(--move);padding:4px 0 4px 16px;color:var(--muted);margin-top:20px}
+footer{margin-top:64px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:760px){.track,.grid{grid-template-columns:1fr}.stage+.stage{border-left:0;border-top:1px solid var(--line)}main{padding-top:36px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Identity lifecycle lab: joiner, mover, leaver in Microsoft Entra ID</h1>
+<p class="lede">A home-lab build that runs a user's whole access life in a personal Entra ID P2 tenant: onboarding without a password, access that follows the department, temporary access with manager approval, and offboarding that cleans up after itself.</p>
+<p class="meta">Built by Manni. Personal lab tenant, not a production environment. Passed SC-300 (Microsoft Identity and Access Administrator), Nov 2026.</p>
+</header>
+
+<section class="track" aria-label="Lifecycle summary">
+<div class="stage j">
+<div class="who">Joiner: Ava Chen</div>
+<h3>Onboarded with no password</h3>
+<ul>
+<li>Account created with manager and department set</li>
+<li>Temporary Access Pass: 8 hours, one-time use</li>
+<li>Registered Microsoft Authenticator at first sign-in</li>
+<li>Joined the Finance dynamic group automatically</li>
+</ul>
+</div>
+<div class="stage m">
+<div class="who">Mover: Ava Chen</div>
+<h3>Access follows the role</h3>
+<ul>
+<li>Department changed Finance to HR</li>
+<li>Left the Finance group and joined HR with no manual edits</li>
+<li>Requested Finance Reports through an access package</li>
+<li>Her manager approved; access expires after 30 days</li>
+</ul>
+</div>
+<div class="stage l">
+<div class="who">Leaver: Liam Patel</div>
+<h3>Offboarded and verified</h3>
+<ul>
+<li>Account disabled, sessions revoked, auth methods removed</li>
+<li>Dynamic rule dropped him from IT group on its own</li>
+<li>Sign-in confirmed blocked</li>
+<li>Deleted, recoverable for 30 days</li>
+</ul>
+</div>
+</section>
+
+<h2>What I built</h2>
+<div class="grid">
+<div class="box"><h3>Dynamic groups by department</h3><p>Three security groups (Finance, HR, IT) fill and empty themselves from the user's department. Nobody edits membership by hand.</p></div>
+<div class="box"><h3>Passwordless onboarding</h3><p>A Temporary Access Pass limited to a new-hire group lets a user sign in and set up MFA without anyone sharing a password.</p></div>
+<div class="box"><h3>Time-boxed access requests</h3><p>Entitlement management with a catalog and an access package. Requests need manager approval, with a fallback approver, and access ends after 30 days.</p></div>
+<div class="box"><h3>Least privilege for admins</h3><p>User Administrator is an eligible role in Privileged Identity Management. It has to be activated with a reason and ends on its own.</p></div>
+<div class="box"><h3>Access review</h3><p>A one-time review of the new-hire group with auto-apply. The reviewer denied Ava and the result removed her from the group.</p></div>
+<div class="box"><h3>Audit evidence</h3><p>Checked the audit log for user creation, group adds, property updates, account disable and PIM activation, then exported it as CSV.</p></div>
+</div>
+
+<h2>Design decisions</h2>
+<p>The dynamic rule for each department:</p>
+<pre>(user.department -eq "Finance") and (user.accountEnabled -eq true)</pre>
+<div class="scroll"><table>
+<thead><tr><th>Choice</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>accountEnabled -eq true</code> in the rule</td><td>Disabling a leaver removes them from every department group without a separate cleanup step.</td></tr>
+<tr><td>Temporary Access Pass, one-time use</td><td>No password is shared and a leaked pass is useless after first use.</td></tr>
+<tr><td>Eligible PIM role, not permanent</td><td>Admin rights exist only while needed, with a reason and an audit record.</td></tr>
+<tr><td>Access package with 30-day expiry</td><td>Temporary access ends without anyone having to remember to remove it.</td></tr>
+<tr><td>Revoke sessions and delete auth methods</td><td>Disabling alone can leave a signed-in session alive. This closes it.</td></tr>
+</tbody></table></div>
+
+<h2>Problems I solved</h2>
+<div class="box">
+<h3>Access package did not appear in My Access</h3>
+<p>The package was invisible even to a Global Admin, and the catalog looked fine. I worked through catalog, visibility and license causes, then found the cause was in the package policy: who can request access and whether new requests were enabled. Fixing the policy settings made the package requestable.</p>
+</div>
+<p class="note">Lesson: catalog settings and package policy settings are separate. When a package does not show, check the policy before the catalog.</p>
+
+<h2>Skills shown</h2>
+<div class="tags">
+<span>Microsoft Entra ID</span><span>Dynamic groups</span><span>Temporary Access Pass</span><span>Microsoft Authenticator</span><span>Entitlement management</span><span>Access reviews</span><span>Privileged Identity Management</span><span>Identity lifecycle management</span><span>Audit logs</span><span>Least privilege</span>
+</div>
+
+<h2>Next steps</h2>
+<p>Add Conditional Access policies that require MFA and compliant devices for the finance group, and automate the leaver steps with Lifecycle Workflows.</p>
+
+<footer>Lab environment only. Names and users are test data.</footer>
+</main>
+</body>
+</html>
