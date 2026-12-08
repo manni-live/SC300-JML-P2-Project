@@ -1,4 +1,4 @@
-# Identity Lifecycle Lab: Joiner, Mover, Leaver in Entra ID P2 Liscense
+# Identity Lifecycle Lab: Joiner, Mover, Leaver in Entra ID P2 License
 
 I built this lab to practice the full life of a user account in Microsoft Entra ID P2, from day one to offboarding. I did it after passing SC-300.
 
